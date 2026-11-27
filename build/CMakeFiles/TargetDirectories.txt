@@ -1,3 +1,0 @@
-/home/daynlight/Desktop/asm/build/CMakeFiles/asm_build.dir
-/home/daynlight/Desktop/asm/build/CMakeFiles/edit_cache.dir
-/home/daynlight/Desktop/asm/build/CMakeFiles/rebuild_cache.dir

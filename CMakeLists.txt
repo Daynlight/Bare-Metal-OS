@@ -14,11 +14,10 @@ add_custom_command(
   DEPENDS "${ASM_SRC}"
   VERBATIM
 )
-
-add_custom_target(asm_build ALL DEPENDS "${ASM_OBJ}")
+add_custom_target(asm ALL DEPENDS "${ASM_OBJ}")
 add_custom_command(
-  TARGET asm_build POST_BUILD
-  COMMAND ld "${ASM_OBJ}" -o "${CMAKE_CURRENT_BINARY_DIR}/asm_app"
+  TARGET asm POST_BUILD
+  COMMAND ld "${ASM_OBJ}" -o "${CMAKE_CURRENT_BINARY_DIR}/asm"
   VERBATIM
 )
 
