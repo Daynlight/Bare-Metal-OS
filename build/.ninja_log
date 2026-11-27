@@ -1,0 +1,5 @@
+# ninja log v6
+9	15	1795821086096862253	CMakeFiles/asm_build.util	39ea1e0def78baf0
+1	8	1795821086096862253	/home/daynlight/Desktop/asm/build/asm_obj/main.asm.o	f31c9708ae1032a8
+1	8	1795821086096862253	asm_obj/main.asm.o	f31c9708ae1032a8
+1	7	1795821088480911667	CMakeFiles/asm_build.util	39ea1e0def78baf0
