@@ -5,6 +5,7 @@
 
 
 
+section .text
 hardware.shutdown:
   mov ax, 0x5300
   xor bx, bx

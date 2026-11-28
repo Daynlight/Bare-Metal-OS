@@ -15,23 +15,23 @@
 
 * [Compile and Run](#compile-and-run)
 * [Usage](#usage)
-  * [Root (`boot.asm`, `os.asm`)](#root-bootasm-osasm)
-    * [`start`](#start)
-    * [`os.on_start`](#oson_start)
-    * [`os.on_update`](#oson_update)
-    * [`os.on_end`](#oson_end)
-  * [Core (`core/`)](#core-core)
-    * [`print.cls`](#printcls)
-    * [`print.nl`](#printnl)
-    * [`print.cstr`](#printcstr)
-    * [`print.cstr.color`](#printcstrcolor)
-    * [`scan.read_key`](#scanread_key)
-    * [`scan.poll_key`](#scanpoll_key)
-    * [`scan.read_line`](#scanread_line)
-    * [`cstr.cmp`](#cstrcmp)
-  * [Hardware (`hardware/`)](#hardware-hardware)
-    * [`hardware.shutdown`](#hardwareshutdown)
-    * [`hardware.halt_cpu`](#hardwarehalt_cpu)
+    * [Root (`boot.asm`, `os.asm`)](#root-bootasm-osasm)
+        * [`start`](#start)
+        * [`os.on_start`](#oson_start)
+        * [`os.on_update`](#oson_update)
+        * [`os.on_end`](#oson_end)
+    * [Core (`core/`)](#core-core)
+        * [`print.cls`](#printcls)
+        * [`print.nl`](#printnl)
+        * [`print.cstr`](#printcstr)
+        * [`print.cstr.color`](#printcstrcolor)
+        * [`scan.read_key`](#scanread_key)
+        * [`scan.poll_key`](#scanpoll_key)
+        * [`scan.read_line`](#scanread_line)
+        * [`cstr.cmp`](#cstrcmp)
+    * [Hardware (`hardware/`)](#hardware-hardware)
+        * [`hardware.shutdown`](#hardwareshutdown)
+        * [`hardware.halt_cpu`](#hardwarehalt_cpu)
 
 <!-- vim-markdown-toc -->
 
@@ -39,7 +39,7 @@
 
 ## Compile and Run
 ```bash
-cmake -S . -B build/ -G Ninja && cmake --build build/ && qemu-system-x86_64 -drive format=raw,file=build/os.img
+cmake -S . -B build/ -G Ninja && cmake --build build/ && qemu-system-x86_64 -drive format=raw,file=build/os/os.img
 ```
 
 

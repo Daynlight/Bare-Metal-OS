@@ -5,6 +5,7 @@
 
 
 
+section .text
 hardware.halt_cpu:
   cli
 .loop:

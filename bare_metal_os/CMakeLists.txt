@@ -19,6 +19,7 @@ set(APP_SRC
   "${CMAKE_CURRENT_SOURCE_DIR}/core/print.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/core/scan.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/core/structs.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/core/structs/vector.asm"
 )
 set(OS_IMG "${CMAKE_BINARY_DIR}/os/os.img")
 
