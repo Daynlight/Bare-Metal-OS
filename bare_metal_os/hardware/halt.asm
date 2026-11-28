@@ -10,3 +10,4 @@ hardware.halt_cpu:
 .loop:
   hlt
   jmp .loop
+

@@ -22,8 +22,8 @@ os.on_update.prompt_msg db "> ", 0
 os.on_update.exit_cmd db "exit", 0
 os.on_update.buf times 64 db 0
 os.on_update:
-  mov si, os.on_update.prompt_msg
   mov bl, print.color.COLOR_BLUE
+  mov si, os.on_update.prompt_msg
   call print.cstr.color
   mov di, os.on_update.buf
   mov cx, 63
