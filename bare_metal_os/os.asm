@@ -5,23 +5,26 @@
 
 
 
-%include "core.asm"
+%include "core/core.asm"
+%include "hardware/halt.asm"
 
 
-
+os.on_start.welcome_msg db "Welcome to Bare Metal OS", 13, 10, 0
 os.on_start:
-  call cls 
-  mov si, start_msg
-  call print_cstr
+  call print.cls 
+  mov si, os.on_start.welcome_msg
+  mov bl, print.color.COLOR_BLUE
+  call print.cstr.color
   ret
 
 os.on_update:
   ret
 
+os.on_end.exit_msg db "Bye", 13, 10, 0
 os.on_end:
-  mov si, end_msg
-  call print_cstr
+  mov si, os.on_end.exit_msg
+  mov bl, print.color.COLOR_WHITE
+  call print.cstr.color
   ret
 
-start_msg db "on_start", 13, 10, 0
-end_msg   db "on_end", 13, 10, 0
+

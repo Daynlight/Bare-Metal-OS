@@ -9,11 +9,12 @@ cmake_minimum_required(VERSION 3.14)
 
 project(bare_metal_os NONE)
 
-set(BOOT_SRC "${CMAKE_CURRENT_SOURCE_DIR}/boot.asm")
+set(BOOT_SRC "${CMAKE_CURRENT_SOURCE_DIR}/boot/boot.asm")
 set(APP_SRC  
   "${CMAKE_CURRENT_SOURCE_DIR}/os.asm"
-  "${CMAKE_CURRENT_SOURCE_DIR}/core.asm"
-  "${CMAKE_CURRENT_SOURCE_DIR}/hardware.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/hardware/halt.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/core/core.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/core/print.asm"
 )
 set(OS_IMG "${CMAKE_BINARY_DIR}/os/os.img")
 

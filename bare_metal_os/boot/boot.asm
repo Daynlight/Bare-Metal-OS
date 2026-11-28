@@ -16,7 +16,6 @@ start:
   jmp hardware_halt_cpu
 
 %include "os.asm"
-%include "hardware.asm"
 
 times 510 - ($ - $$) db 0
 dw 0xAA55
