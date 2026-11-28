@@ -1,23 +1,27 @@
+# Bare Metal OS
+# Copyright 2026 Daynlight
+# Licensed under the GNU General.
+# See LICENSE file for details.
+
+
+
 cmake_minimum_required(VERSION 3.14)
 
-project(asm LANGUAGES C)
+project(asm NONE)
 
-set(ASM_SRC "${CMAKE_CURRENT_SOURCE_DIR}/main.asm")
-set(ASM_OBJ_DIR "${CMAKE_CURRENT_BINARY_DIR}/asm_obj")
-set(ASM_OBJ "${ASM_OBJ_DIR}/main.asm.o")
-
-file(MAKE_DIRECTORY "${ASM_OBJ_DIR}")
-
-add_custom_command(
-  OUTPUT "${ASM_OBJ}"
-  COMMAND nasm -f elf64 -o "${ASM_OBJ}" "${ASM_SRC}"
-  DEPENDS "${ASM_SRC}"
-  VERBATIM
+set(BOOT_SRC "${CMAKE_CURRENT_SOURCE_DIR}/boot.asm")
+set(APP_SRC  
+  "${CMAKE_CURRENT_SOURCE_DIR}/os.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/core.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/hardware.asm"
 )
-add_custom_target(asm ALL DEPENDS "${ASM_OBJ}")
+set(OS_IMG   "${CMAKE_CURRENT_BINARY_DIR}/os.img")
+
 add_custom_command(
-  TARGET asm POST_BUILD
-  COMMAND ld "${ASM_OBJ}" -o "${CMAKE_CURRENT_BINARY_DIR}/asm"
+  OUTPUT "${OS_IMG}"
+  COMMAND nasm -f bin -I "${CMAKE_CURRENT_SOURCE_DIR}/" -o "${OS_IMG}" "${BOOT_SRC}"
+  DEPENDS "${BOOT_SRC}" "${APP_SRC}"
   VERBATIM
 )
 
+add_custom_target(boot_img ALL DEPENDS "${OS_IMG}")
