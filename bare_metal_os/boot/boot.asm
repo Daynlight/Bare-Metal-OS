@@ -13,7 +13,9 @@ start:
   mov ds, ax
   mov es, ax
   call os.on_start
-  jmp hardware_halt_cpu
+  call os.on_update
+  call os.on_end
+  jmp hardware.shutdown
 
 %include "os.asm"
 

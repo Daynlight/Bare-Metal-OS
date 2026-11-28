@@ -47,6 +47,21 @@ print.cls:
 
 
 
+print.nl:
+  push ax
+  push bx
+  mov ah, 0x0E
+  xor bh, bh
+  mov al, 13
+  int 0x10
+  mov al, 10
+  int 0x10
+  pop bx
+  pop ax
+  ret
+
+
+
 print.cstr:
   push ax
   push bx

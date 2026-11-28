@@ -5,7 +5,7 @@
 
 
 
-hardware_halt_cpu:
+hardware.halt_cpu:
   cli
 .loop:
   hlt

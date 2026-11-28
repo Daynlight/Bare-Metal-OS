@@ -12,9 +12,13 @@ project(bare_metal_os NONE)
 set(BOOT_SRC "${CMAKE_CURRENT_SOURCE_DIR}/boot/boot.asm")
 set(APP_SRC  
   "${CMAKE_CURRENT_SOURCE_DIR}/os.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/hardware/hardware.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/hardware/halt.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/hardware/shutdown.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/core/core.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/core/print.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/core/scan.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/core/structs.asm"
 )
 set(OS_IMG "${CMAKE_BINARY_DIR}/os/os.img")
 
