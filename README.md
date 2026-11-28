@@ -1,6 +1,6 @@
 <div align=center>
 
-# Bare Metal OS — Routine Reference
+# Bare Metal OS 
 
 </div>
 
@@ -34,6 +34,7 @@
     * [`hardware.halt_cpu`](#hardwarehalt_cpu)
 
 <!-- vim-markdown-toc -->
+
 
 
 ## Compile and Run
