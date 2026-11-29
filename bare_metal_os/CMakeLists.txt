@@ -15,6 +15,7 @@ set(APP_SRC
   "${CMAKE_CURRENT_SOURCE_DIR}/hardware/hardware.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/hardware/halt.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/hardware/shutdown.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/hardware/heap.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/core/core.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/core/print.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/core/scan.asm"

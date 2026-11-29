@@ -7,4 +7,5 @@
 
 %include "hardware/halt.asm"
 %include "hardware/shutdown.asm"
+%include "hardware/heap.asm"
 
