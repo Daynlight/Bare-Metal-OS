@@ -8,6 +8,7 @@
 ; ======= HEAP ======= ;
 %define HEAP_SIZE 65536
 %define HEAP_START_ADDR 0x00010000
+%define HEAP_HEADER_SIZE 8
 
 section .data
   heap_ptr: dd HEAP_START_ADDR
@@ -16,26 +17,66 @@ section .data
 section .bss
   heap_start: resb HEAP_SIZE
 
-%macro HEAP.malloc 0
-  add eax, 3
-  and eax, ~3
-  mov ecx, [heap_ptr]
-  mov edx, ecx
-  add edx, eax
+%macro HEAP.init 0
+  push eax
+  mov eax, [heap_ptr]
+  mov dword [eax], 0
+  pop eax
+%endmacro
+
+%macro HEAP.malloc 1 ; %1 = payload size. out: eax = ptr or 0
+  push edx
+  push edi
+  push ecx
+  push eax
+
+  mov edi, %1
+  mov eax, [heap_ptr]
+  mov edx, eax
+  add edx, edi
+  jc %%fail
   cmp edx, [heap_end]
-  ja %%oom
+  ja %%fail
+
   mov [heap_ptr], edx
-  mov eax, ecx
   jmp %%done
-%%oom:
+
+%%fail:
   xor eax, eax
+
 %%done:
+  mov [esp], eax
+  pop eax
+  pop ecx
+  pop edi
+  pop edx
+%endmacro
+
+%macro HEAP.free 1
+  push esi
+  push edx
+
+  mov esi, %1
+  sub esi, HEAP_HEADER_SIZE
+  mov dword [esi + 4], 1
+
+  mov edx, esi
+  add edx, [esi]
+  add edx, HEAP_HEADER_SIZE
+  cmp edx, [heap_ptr]
+  jne %%keep
+  mov [heap_ptr], esi
+%%keep:
+
+  pop edx
+  pop esi
 %endmacro
 
 
 
+
 ; ======= VECTOR ======= ;
-%macro STRUCT.vector 1 ; 0 - name
+%macro STRUCT.vector 1 ; 1 - name
 %1:
   data_ptr: dd 0
   size: dd 0
@@ -43,60 +84,86 @@ section .bss
 %endmacro
 
 %macro STRUCT.vector.init 1
+  push ecx
+  push esi
+  push eax
+
   mov esi, %1
-  mov eax, ebx
-  shl eax, 2
-  HEAP.malloc
+  mov ecx, ebx
+  shl ecx, 2 
+  HEAP.malloc ecx
   test eax, eax
-  jz %1.fail
+  jz %%fail
 
   mov [esi + 0], eax
   mov dword [esi + 4], 0
   mov [esi + 8], ebx
-  jmp %1.done
+  mov dword [esp], 1
+  jmp %%done
 
-%1.fail:
-  xor eax, eax
+%%fail:
+  mov dword [esp], 0
 
-%1.done:
+%%done:
+  pop eax
+  pop esi
+  pop ecx
 %endmacro
 
 %macro STRUCT.vector.extend 1
+  push ebx
+  push edx
+  push ecx
+  push edi
+  push esi
+  push ebp
+  push eax
+
   mov esi, %1
-  mov eax, ebx
-  shl eax, 2
-  HEAP.malloc
+  mov ecx, ebx
+  shl ecx, 2
+  HEAP.malloc ecx
   test eax, eax
   jz %%fail
 
   mov edi, eax
   mov edx, [esi + 0]
   mov ecx, [esi + 4]
+  xor ebp, ebp 
   test ecx, ecx
-  jz %%no_copy
-
-  xor eax, eax
-%%copy_loop:
-  mov ebp, [edx + eax * 4]
-  mov [edi + eax * 4], ebp
-  inc eax
-  cmp eax, ecx
-  jb %%copy_loop
-
-%%no_copy:
+  jz %%copied
+%%copy:
+  mov eax, [edx + ebp * 4]
+  mov [edi + ebp * 4], eax
+  inc ebp
+  cmp ebp, ecx
+  jb %%copy
+%%copied:
   mov [esi + 0], edi
   mov [esi + 8], ebx
-  mov eax, edi
+  mov [esp], edi
   jmp %%done
 
 %%fail:
-  xor eax, eax
+  mov dword [esp], 0
 
 %%done:
+  pop eax
+  pop ebp
+  pop esi
+  pop edi
+  pop ecx
+  pop edx
+  pop ebx
 %endmacro
 
 %macro STRUCT.vector.emplace 1
+  push ebx
+  push edx
+  push ecx
+  push esi
   push eax
+
   mov esi, %1
   mov ecx, [esi + 4]
   cmp ecx, [esi + 8]
@@ -104,16 +171,15 @@ section .bss
 
   mov ebx, [esi + 8]
   test ebx, ebx
-  jnz %%double_cap
+  jnz %%double
   mov ebx, 2
-  jmp %%do_extend
-%%double_cap:
+  jmp %%grow
+%%double:
   shl ebx, 1
-%%do_extend:
+%%grow:
   STRUCT.vector.extend %1
   test eax, eax
   jz %%oom
-
   mov esi, %1
   mov ecx, [esi + 4]
 
@@ -123,15 +189,33 @@ section .bss
   mov [edx + ecx * 4], eax
   inc ecx
   mov [esi + 4], ecx
-  mov eax, 1
-  jmp %%done
+  mov dword [esp], 1
+  jmp %%clean_ret
 
 %%oom:
   add esp, 4
   xor eax, eax
 
-%%done:
+%%clean_ret:
+  pop esi
+  pop ecx
+  pop edx
+  pop ebx
 %endmacro
 
-
+%macro STRUCT.vector.free 1
+  push esi
+  push eax
+  mov esi, %1
+  mov eax, [esi + 0]
+  test eax, eax
+  jz %%clear
+  HEAP.free eax
+%%clear:
+  mov dword [esi + 0], 0
+  mov dword [esi + 4], 0
+  mov dword [esi + 8], 0
+  pop eax
+  pop esi
+%endmacro
 

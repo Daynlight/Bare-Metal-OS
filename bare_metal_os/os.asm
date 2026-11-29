@@ -30,6 +30,8 @@ os.on_start:
   mov bl, print.color.COLOR_BLUE
   call print.cstr.color
 
+  HEAP.init
+
   mov ebx, 2
   STRUCT.vector.init os.on_start.vector_testing
   mov eax, 10
