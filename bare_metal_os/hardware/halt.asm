@@ -5,10 +5,13 @@
 
 
 
+; ==================== ;
+; ==== functions ===== ;
+; ==================== ;
 section .text
-hardware.halt_cpu:
-  cli
-.loop:
-  hlt
-  jmp .loop
+  hardware.halt_cpu:
+    cli
+  .loop:
+    hlt
+    jmp .loop
 
