@@ -5,8 +5,8 @@
 
 
 
-;%include "core/print.macro.asm"
-;%include "core/scan.macro.asm"
-;%include "core/structs.mcaro.asm"
+%include "core/print.macro.asm"
+%include "core/scan.macro.asm"
+%include "core/structs/cstr.macro.asm"
 %include "core/structs/vector.macro.asm"
 

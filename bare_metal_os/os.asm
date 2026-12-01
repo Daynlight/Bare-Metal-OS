@@ -31,12 +31,10 @@ section .data
 ; ==================== ;
 section .text
   os.on_start:
-    call print.cls
-    mov si, os.on_start.welcome_msg
-    mov bl, print.color.COLOR_BLUE
-    call print.cstr.color
-  
     HEAP.init
+    
+    PRINT.cls
+    PRINT.cstr.color os.on_start.welcome_msg, PRINT.color.COLOR_BLUE
   
     STRUCT.vector.init os.on_start.vector_testing, 2
     STRUCT.vector.emplace os.on_start.vector_testing, 15
@@ -69,11 +67,8 @@ section .text
     test eax, eax
     jnz .to_dec
   
-    mov si, di
-    mov bl, print.color.COLOR_WHITE
-    call print.cstr.color
-  
-    call print.nl
+    PRINT.cstr.color di, PRINT.color.COLOR_WHITE
+    PRINT.nl
   
     pop esi
     pop edx
@@ -86,15 +81,9 @@ section .text
     ret
    
   os.on_update:
-    mov bl, print.color.COLOR_BLUE
-    mov si, os.on_update.prompt_msg
-    call print.cstr.color
-    mov di, os.on_update.buf
-    mov cx, 63
-    call scan.read_line
-    mov si, os.on_update.buf
-    mov di, os.on_update.exit_cmd
-    call cstr.cmp
+    PRINT.cstr.color os.on_update.prompt_msg, PRINT.color.COLOR_BLUE
+    SCAN.read_line os.on_update.buf
+    CSTR.cmp os.on_update.buf, os.on_update.exit_cmd
     jc .done
     jmp os.on_update
   
@@ -102,8 +91,6 @@ section .text
     ret
   
   os.on_end:
-    mov si, os.on_end.exit_msg
-    mov bl, print.color.COLOR_WHITE
-    call print.cstr.color
+    PRINT.cstr.color os.on_end.exit_msg, PRINT.color.COLOR_WHITE
     ret
   

@@ -25,8 +25,11 @@ set(APP_SRC
   "${CMAKE_CURRENT_SOURCE_DIR}/core/core.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/core/core.macro.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/core/print.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/core/print.macro.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/core/scan.asm"
-  "${CMAKE_CURRENT_SOURCE_DIR}/core/structs.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/core/scan.macro.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/core/structs/cstr.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/core/structs/cstr.macro.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/core/structs/vector.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/core/structs/vector.macro.asm"
 )

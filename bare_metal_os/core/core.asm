@@ -7,6 +7,6 @@
 
 %include "core/print.asm"
 %include "core/scan.asm"
-%include "core/structs.asm"
+%include "core/structs/cstr.asm"
 %include "core/structs/vector.asm"
 
