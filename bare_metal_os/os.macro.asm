@@ -9,6 +9,10 @@
 %include "hardware/hardware.macro.asm"
 %include "core/core.macro.asm"
 
+%ifdef RUN_TESTS
+%include "tests/tests.macro.asm"
+%endif
+
 
 
 ; ==================== ;

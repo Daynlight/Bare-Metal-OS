@@ -7,8 +7,6 @@
 
 cmake_minimum_required(VERSION 3.14)
 
-project(bare_metal_os NONE)
-
 set(BOOT_SRC "${CMAKE_CURRENT_SOURCE_DIR}/boot/boot.asm")
 set(APP_SRC  
   "${CMAKE_CURRENT_SOURCE_DIR}/config.macro.asm"
@@ -33,13 +31,43 @@ set(APP_SRC
   "${CMAKE_CURRENT_SOURCE_DIR}/core/structs/vector.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/core/structs/vector.macro.asm"
 )
+
+set(TESTS_SRC
+  "${CMAKE_CURRENT_SOURCE_DIR}/tests/tests.asm"
+  "${CMAKE_CURRENT_SOURCE_DIR}/tests/tests.macro.asm"
+)
+
 set(OS_IMG "${CMAKE_BINARY_DIR}/os/os.img")
+set(OS_IMG_TESTS "${CMAKE_BINARY_DIR}/os/os.tests.img")
+
+
+find_program(NASM nasm REQUIRED)
+find_program(TRUNCATE truncate REQUIRED)
+
+
+project(bare_metal_os NONE)
 
 add_custom_command(
   OUTPUT "${OS_IMG}"
-  COMMAND nasm -f bin -I "${CMAKE_CURRENT_SOURCE_DIR}/" -o "${OS_IMG}" "${BOOT_SRC}"
+  COMMAND ${NASM} -f bin -I "${CMAKE_CURRENT_SOURCE_DIR}/" -o "${OS_IMG}" "${BOOT_SRC}"
   DEPENDS "${BOOT_SRC}" "${APP_SRC}"
+  COMMAND ${TRUNCATE} -s 1440K "${OS_IMG}"
   VERBATIM
 )
 
 add_custom_target(boot_img ALL DEPENDS "${OS_IMG}")
+
+
+project(bare_metal_os_tests NONE)
+
+add_custom_command(
+  OUTPUT "${OS_IMG_TESTS}"
+  COMMAND ${NASM} -f bin -DRUN_TESTS -I "${CMAKE_CURRENT_SOURCE_DIR}/" -o "${OS_IMG_TESTS}" "${BOOT_SRC}"
+  DEPENDS "${BOOT_SRC}" "${APP_SRC}" "${TESTS_SRC}"
+  COMMAND ${TRUNCATE} -s 1440K "${OS_IMG}"
+  VERBATIM
+)
+
+add_custom_target(boot_img_test ALL DEPENDS "${OS_IMG_TESTS}")
+
+

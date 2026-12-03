@@ -24,6 +24,19 @@
 ```bash
 cmake -S . -B build/ -G Ninja && cmake --build build/ && qemu-system-x86_64 -drive format=raw,file=build/os/os.img
 ```
+```bash
+cmake -S . -B build/ -G Ninja && cmake --build build/ && qemu-system-x86_64 -drive format=raw,file=build/os/os.img -monitor unix:qemu-monitor-socket,server,nowait
+``
+```bash
+socat -,echo=0,icanon=0 unix-connect:qemu-monitor-socket
+```
+```bash
+xp /32xb 0x00010000
+```
+
+```bash
+cmake -S . -B build/ -G Ninja && cmake --build build/ && qemu-system-x86_64 -drive format=raw,file=build/os/os.tests.img -monitor unix:qemu-monitor-socket,server,nowait
+```
 
 
 
